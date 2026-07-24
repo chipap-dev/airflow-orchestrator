@@ -1,0 +1,13 @@
+# Local environment (AIRFLOW_UID, FERNET_KEY - generated per environment, never shared)
+.env
+
+# Runtime logs from local DAG runs
+logs/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Airflow local runtime artifacts
+standalone_admin_password.txt
+airflow-webserver.pid
