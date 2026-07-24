@@ -37,6 +37,14 @@ Apache Airflow 3.3.0 (CeleryExecutor) · Postgres 16 · Redis 7.2 · Docker
 
 ---
 
+## Screenshots
+
+![Successful run of the lanchas_dag DAG in Airflow](img/lanchas_dag_exitoso.png)
+
+![Successful run of the mareas_dag DAG in Airflow](img/mareas_dag_exitoso.png)
+
+---
+
 ## Architecture
 
 ```
