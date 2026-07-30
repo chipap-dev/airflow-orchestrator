@@ -4,6 +4,8 @@ A shared Apache Airflow deployment that orchestrates BigQuery + dbt data pipelin
 
 **One engine, N projects mounted on top - not a stack per project.**
 
+A separate Airflow stack per project means four more containers each time - scheduler, worker, Postgres, Redis - on the same machine. This repo exists to avoid that.
+
 ---
 
 ## What it does
@@ -44,6 +46,10 @@ airflow_repo/
 ```
 
 Each orchestrated project lives in its own sibling repo and owns its DAG file, its dbt project, and its credentials. This repo only provides the engine that runs them.
+
+Dependencies are baked into the image instead of relying on each project's own venv: a venv created on Windows has binaries that don't run inside the Linux container, so baking them in avoids that mismatch entirely.
+
+The sync script prefers a symlink over a copy, and verifies the result instead of trusting the exit code: on Windows, Git Bash can silently fall back to a real copy when symlink privileges (Developer Mode) aren't available. With a copy, editing a project's DAG file later won't show up until the sync script runs again - easy to miss unless you check.
 
 ---
 
